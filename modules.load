@@ -249,9 +249,7 @@ msm_video.ko
 utags.ko
 mmi_annotate.ko
 mmi_info.ko
-moto_f_usbnet.ko
 bm_adsp_ulog.ko
-watchdogtest.ko
 wakeup_sources.ko
 mmi_charger.ko
 mmi_relay.ko
@@ -265,7 +263,4 @@ wl2868c.ko
 goodix_fod_mmi.ko
 qpnp_adaptive_charge.ko
 mmi_sys_temp.ko
-moto_mm.ko
-moto_swap.ko
-moto_mmap_fault.ko
 msm_kgsl.ko

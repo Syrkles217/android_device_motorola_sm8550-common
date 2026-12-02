@@ -864,8 +864,6 @@ case "$target" in
                         chip_family_id=-1
                 fi
 
-                echo "adsprpc : chip_family_id : $chip_faily_id" > /dev/kmsg
-
                 case "$chip_family_id" in
                     "0x7f")
                     if [ -f /sys/devices/platform/soc/soc:qcom,msm_fastrpc/fastrpc_cdsp_status ]; then
@@ -874,11 +872,8 @@ case "$target" in
                         fastrpc_cdsp_status=-1
                     fi
 
-                    echo "adsprpc : fastrpc_cdsp_status : $fastrpc_cdsp_status" > /dev/kmsg
-
                     if [ $fastrpc_cdsp_status -eq 0 ]; then
                             setprop vendor.fastrpc.disable.cdsprpcd.daemon 1
-                            echo "adsprpc : Disabled cdsp daemon" > /dev/kmsg
                     fi
                 esac
                  ;;
@@ -4660,8 +4655,6 @@ case "$target" in
 		echo N > /sys/module/lpm_levels/parameters/sleep_disabled
 	fi
 	echo N > /sys/module/lpm_levels/parameters/sleep_disabled
-        # Starting io prefetcher service
-        start iop
 
         # Set Memory parameters
         configure_memory_parameters
@@ -5424,7 +5417,6 @@ case "$target" in
 	echo 5 > /proc/sys/kernel/sched_spill_nr_run
 	echo 1 > /proc/sys/kernel/sched_restrict_cluster_spill
         echo 1 > /proc/sys/kernel/sched_prefer_sync_wakee_to_waker
-	start iop
 
         # disable thermal bcl hotplug to switch governor
         echo 0 > /sys/module/msm_thermal/core_control/enabled

@@ -4,6 +4,9 @@ cc_binary {
     init_rc: ["android.hardware.biometrics.fingerprint@2.3-service.moto_sm8550_fod.rc"],
     vintf_fragments: ["android.hardware.biometrics.fingerprint@2.3-service.moto_sm8550_fod.xml"],
     relative_install_path: "hw",
+    cflags: [
+        "-DLOG_TAG=\"android.hardware.biometrics.fingerprint@2.3-service.moto_sm8550_fod\"",
+    ],
     srcs: [
         "service.cpp",
         "BiometricsFingerprint.cpp",
@@ -19,4 +22,5 @@ cc_binary {
         "android.hardware.biometrics.fingerprint@2.3",
         "com.motorola.hardware.biometric.fingerprint@1.0",
     ],
+    header_libs: ["generated_kernel_headers"],
 }
